@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Special Page</title>
+<style>
+body, html { margin:0; padding:0; height:100%; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-x:hidden; overflow-y:auto; transition:background 1s; position:relative; }
+/* Sparkles */
+#sparkles { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:1; }
+.sparkle { position:absolute; width:6px; height:6px; background:rgba(255,255,255,0.8); border-radius:50%; opacity:0; animation:sparkleFloat 4s linear infinite; }
+@keyframes sparkleFloat {0%{transform:translateY(0) scale(1);opacity:0;}10%{opacity:1;}100%{transform:translateY(-150px) scale(1.5);opacity:0;}}
+
+/* Floating Shapes */
+.floatingShape { position:absolute; border-radius:50%; opacity:0.3; animation:floatUpDown 10s linear infinite; pointer-events:none; }
+@keyframes floatUpDown { 0%{transform:translateY(0) translateX(0);opacity:0.3;}50%{transform:translateY(-50px) translateX(20px);opacity:0.6;}100%{transform:translateY(0) translateX(0);opacity:0.3;}}
+
+/* Login Card */
+#nameSection { text-align:center; padding:50px 25px; border-radius:25px; background:linear-gradient(135deg,#ff99cc,#ff66aa,#ff99cc); background-size:400% 400%; animation:gradientBG 10s ease infinite; box-shadow:0 15px 40px rgba(0,0,0,0.2); max-width:400px; z-index:10; position:relative; margin:50px auto;}
+@keyframes gradientBG {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+#nameSection h2 { font-size:28px;color:#fff;margin-bottom:20px; }
+#nameSection input { padding:12px 15px; font-size:16px; border-radius:12px; border:2px solid #fff; width:80%; text-align:center; transition: transform 0.2s,border 0.3s;}
+#nameSection input:focus { outline:none; border-color:#ffccee; transform:scale(1.05);}
+#enterBtn { background:#fff;color:#ff66aa;font-weight:bold;padding:12px 25px;border-radius:15px;border:none;font-size:16px;margin-top:20px; transition:transform 0.3s, box-shadow 0.3s; }
+#enterBtn:hover { transform:scale(1.1); box-shadow:0 5px 20px rgba(255,102,170,0.5);}
+#nameSection p { margin-top:15px; font-size:14px; color:#fff;}
+
+/* Welcome */
+#welcomeSection { text-align:center; font-size:24px; font-weight:bold; opacity:0; margin-top:30px; transition:opacity 1s; }
+
+/* Interactive Buttons */
+#interactiveSection { text-align:center; margin-top:30px; opacity:0; transition:opacity 1s; z-index:5; }
+#interactiveSection button { padding:12px 20px; border-radius:12px; border:none; margin:8px; background:rgba(255,255,255,0.9); font-size:16px; cursor:pointer; transition: transform 0.2s, box-shadow 0.3s;}
+#interactiveSection button:hover { transform:scale(1.1); box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+#interactiveSection .contentCard { margin-top:20px; padding:20px; border-radius:15px; background:rgba(255,255,255,0.9); display:inline-block; max-width:400px; font-size:16px; line-height:1.4; transition:transform 0.3s, opacity 0.5s; opacity:0; }
+
+/* Poem */
+#poemSection { margin-top:40px; font-size:18px; line-height:1.5; text-align:center; opacity:0; transition:all 1s; z-index:5; }
+
+/* Done Message */
+#doneBtn { margin-top:30px; padding:12px 25px; border-radius:15px; border:none; background:rgba(255,255,255,0.9); font-size:16px; cursor:pointer; transition: transform 0.3s, box-shadow 0.3s; display:none;}
+#doneBtn:hover { transform:scale(1.1); box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+#doneMessage { margin-top:20px; padding:20px; border-radius:15px; background:rgba(255,255,255,0.95); max-width:400px; margin-left:auto;margin-right:auto; display:none; text-align:center; font-size:16px;}
+#finalTickBtn { margin-top:20px; padding:12px 20px; font-size:20px; border:none; border-radius:50%; cursor:pointer; display:none; transition:transform 0.3s,box-shadow 0.3s; background:#fff; }
+#finalTickBtn:hover { transform:scale(1.2); box-shadow:0 5px 20px rgba(0,0,0,0.3); }
+
+/* Easter Egg */
+#easterEgg { position:fixed; bottom:10px; right:10px; font-size:22px; cursor:pointer; opacity:0.1; transition:opacity 0.3s, transform 0.3s; z-index:1000; }
+#eggCard { position:fixed; bottom:50px; right:10px; background:rgba(255,255,255,0.95); padding:15px 20px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2); font-size:16px; max-width:250px; opacity:0; transform:translateY(20px); transition:all 0.5s; text-align:center; z-index:1000; }
+#eggCard.show { opacity:1; transform:translateY(0);}
+#eggCard button { padding:8px 15px; border-radius:10px; border:none; cursor:pointer; background:#ffdd57; font-size:14px; margin-top:10px;}
+#eggCard button:hover { transform:scale(1.1); background:#ffc107;}
+#secretMsg.hidden { display:none; }
+
+/* Emoji Floating */
+.emojiFloat { position:absolute; font-size:16px; opacity:0.8; animation:floatUp 2s linear forwards; pointer-events:none; }
+
+/* Responsive */
+@media only screen and (max-width:600px){
+    #nameSection { width:90%; padding:30px; }
+    #interactiveSection .contentCard { max-width:90%; font-size:14px; }
+    #interactiveSection button { font-size:14px; padding:10px 15px; }
+    #doneBtn, #finalTickBtn { font-size:14px; padding:10px 15px; }
+    #doneMessage { font-size:14px; padding:15px; }
+}
+</style>
+</head>
+<body>
+
+<div id="sparkles"></div>
+<div id="bgShapes"></div>
+
+<!-- Login -->
+<div id="nameSection">
+    <h2>Hey! Who’s dropping by today? 😎</h2>
+    <input type="text" id="nameInput" placeholder="Type your name here..." />
+    <br>
+    <button onclick="checkName()" id="enterBtn">🎉 Let’s Go!</button>
+    <p>Just type your name and join the fun 😉</p>
+</div>
+
+<!-- Welcome -->
+<div id="welcomeSection"></div>
+
+<!-- Interactive -->
+<div id="interactiveSection">
+    <button onclick="showContent('meet')">How we met</button>
+    <button onclick="showContent('chats')">Why I enjoy our chats</button>
+    <button onclick="showContent('funny')">Funny moments</button>
+    <button onclick="showContent('random')">Random note</button>
+    <button onclick="showContent('joke')">Random joke</button>
+    <button onclick="showContent('compliment')">Compliment</button>
+    <div class="contentCard" id="contentCard"></div>
+</div>
+
+<!-- Poem -->
+<div id="poemSection"></div>
+
+<!-- Done + final tick -->
+<div style="text-align:center;">
+    <button id="doneBtn">🎈 Done!</button>
+    <div id="doneMessage"></div>
+    <button id="finalTickBtn">✔️</button>
+</div>
+
+<!-- Easter Egg -->
+<div id="easterEgg" title="Shh... click me!">🔍</div>
+<div id="eggCard" class="hidden">
+    🎉 Surprise! You found a secret message! 😎✨
+    <br>
+    <button id="secretBtn">Click me for more!</button>
+    <div id="secretMsg" class="hidden">🌟 You are awesome! Keep smiling! 🌈</div>
+</div>
+
+<script>
+// Users
+const users = {
+"ella": { color:"#ff99cc", welcome:"Yo yo! Look who’s here 😎💖",
+content:{ meet:"We met in that group chat and I knew right away we'd vibe!", chats:"I really enjoy our conversations; they always make me smile 💖", funny:"Remember that one joke that made us laugh for hours? 😂", random:"Just wanted to say, you’re awesome!", joke:"Why did the web developer go broke? Because he used up all his cache! 😅", compliment:"You’re amazing! 💖 Keep shining!" },
+poem:`Sometimes we just chat, laugh, and vibe,\nSometimes I hope our talks make you smile wide.\nThrough small talks and moments we share,\nI hope you always feel cared, never in despair. 💖`,
+doneMsg:"It’s funny how sometimes things could be disturbing me, but when I talk to you, I feel relief. Just knowing you’re there makes me happy. 💖",
+finalMsg:"You’re amazing! 💖 This is the end of the experience — go ahead and exit with a smile 😎✨"
+},
+"emmanuella": { color:"#ff99cc", welcome:"Yo yo! Look who’s here 😎💖",
+content:{ meet:"We met in that group chat and I knew right away we'd vibe!", chats:"I really enjoy our conversations; they always make me smile 💖", funny:"Remember that one joke that made us laugh for hours? 😂", random:"Just wanted to say, you’re awesome!", joke:"Why did the web developer go broke? Because he used up all his cache! 😅", compliment:"You’re amazing! 💖 Keep shining!" },
+poem:`Sometimes we just chat, laugh, and vibe,\nSometimes I hope our talks make you smile wide.\nThrough small talks and moments we share,\nI hope you always feel cared, never in despair. 💖`,
+doneMsg:"It’s funny how sometimes things could be disturbing me, but when I talk to you, I feel relief. Just knowing you’re there makes me happy. 💖",
+finalMsg:"You’re amazing! 💖 This is the end of the experience — go ahead and exit with a smile 😎✨"
+},
+"maureen": { color:"#b19cd9", welcome:"Hey hey! You made it 🌸💜",
+content:{ meet:"We started chatting on Facebook and I felt we clicked instantly!", chats:"I enjoy our chats so much, they brighten my day 🌸", funny:"That funny moment we had chatting about memes 😂", random:"Just saying, you’re amazing and appreciated!", joke:"Why did the scarecrow win an award? Because he was outstanding in his field! 🌾", compliment:"You’re incredible! 💜 Keep glowing!" },
+poem:`Sometimes we just chat, laugh, and vibe,\nSometimes I hope our talks make you smile wide.\nThrough small talks and moments we share,\nI hope you always feel cared, never in despair. 💜`,
+doneMsg:"It’s funny how sometimes life feels heavy, but talking to you makes it lighter. Knowing you are there brings me happiness. 💜",
+finalMsg:"You’re amazing! 💜 This is the end of the experience — go ahead and exit with a smile 😎✨"
+},
+"jemimah": { color:"#d299ff", welcome:"Hey hey! Jemimah, welcome 🌸💖",
+content:{ meet:"We’re family and chatting with you always feels special! 💖", chats:"I enjoy our talks so much, they brighten my day 🌸💜", funny:"Remember our silly family joke moments? 😂", random:"Just saying, you’re amazing and appreciated!", joke:"Why don’t skeletons fight each other? They don’t have the guts! 😅", compliment:"You’re incredible! 💖 Keep shining!" },
+poem:`Sometimes we chat, laugh, and vibe together,\nFamily talks always make me feel better.\nThrough jokes, moments, and stories we share,\nI hope you always feel loved and cared. 💖`,
+doneMsg:"It’s funny how sometimes life gets stressful, but talking to you makes me feel calm. Just knowing you’re around makes me happy. 💖",
+finalMsg:"You’re amazing! 💖 This is the end of the experience — go ahead and exit with a smile 😎✨"
+}
+};
+
+let currentUser=null;
+
+// Floating shapes
+const bgShapesContainer=document.getElementById('bgShapes');
+function createShape(color){ const shape=document.createElement('div'); shape.classList.add('floatingShape'); shape.style.width=(10+Math.random()*40)+'px'; shape.style.height=shape.style.width; shape.style.background=color; shape.style.left=Math.random()*100+'%'; shape.style.top=Math.random()*100+'%'; shape.style.animationDuration=(5+Math.random()*15)+'s'; bgShapesContainer.appendChild(shape);}
+for(let i=0;i<30;i++){ createShape('#fff'); }
+
+// Sparkles
+const sparklesContainer = document.getElementById('sparkles');
+function createSparkle() { const sparkle = document.createElement('div'); sparkle.classList.add('sparkle'); sparkle.style.left = Math.random() * window.innerWidth + 'px'; sparkle.style.top = Math.random() * window.innerHeight + 'px'; sparkle.style.width = sparkle.style.height = (3 + Math.random() * 5) + 'px'; sparkle.style.animationDuration = (3 + Math.random() * 3) + 's'; sparkle.style.background = currentUser ? currentUser.color+'aa' : 'rgba(255,255,255,0.8)'; sparklesContainer.appendChild(sparkle); setTimeout(() => sparkle.remove(), 4000);}
+setInterval(createSparkle, 200);
+
+// Typewriter
+function typeWriterEffect(element,text,speed=50,callback=null){ element.textContent=""; let i=0; function type(){ if(i<text.length){ element.textContent+=text.charAt(i); i++; setTimeout(type,speed);} else if(callback){callback();} } type();}
+
+// Check Name
+function checkName(){ const input=document.getElementById('nameInput').value.toLowerCase(); if(users[input]){ currentUser=users[input]; document.body.style.background=currentUser.color+'33'; document.getElementById('nameSection').style.display='none'; const welcomeEl=document.getElementById('welcomeSection'); welcomeEl.style.opacity=1; typeWriterEffect(welcomeEl,currentUser.welcome,50,()=>{ confettiEffect(currentUser.color); document.getElementById('interactiveSection').style.opacity=1; document.getElementById('poemSection').style.opacity=1; document.getElementById('poemSection').innerHTML=currentUser.poem.replace(/\n/g,'<br>'); document.getElementById('doneBtn').style.display='inline-block'; }); } else { alert("Hmm, I don't think I know you 😅"); }}
+
+// Show Content
+function showContent(type){ if(currentUser){ const card=document.getElementById('contentCard'); card.style.opacity=0; setTimeout(()=>{ card.textContent=currentUser.content[type]; card.style.opacity=1; },200); }}
+
+// Confetti
+function confettiEffect(color,count=30){ for(let i=0;i<count;i++){ const conf=document.createElement("div"); conf.textContent="✨"; conf.style.position="fixed"; conf.style.top=Math.random()*100+"%"; conf.style.left=Math.random()*100+"%"; conf.style.fontSize=(10+Math.random()*20)+"px"; conf.style.opacity=0.8; conf.style.color=color; conf.style.animation="fall 2s linear forwards"; document.body.appendChild(conf); setTimeout(()=>conf.remove(),2000); } }
+const style=document.createElement('style'); style.innerHTML=`@keyframes fall {0%{transform:translateY(0);opacity:1;}100%{transform:translateY(100vh);opacity:0;}}`; document.head.appendChild(style);
+
+// Done Button
+document.getElementById('doneBtn').addEventListener('click',()=>{
+    const msg = document.getElementById('doneMessage'); msg.style.display='block'; msg.textContent=currentUser.doneMsg; confettiEffect(currentUser.color,50); document.getElementById('finalTickBtn').style.display='inline-block';
+});
+
+// Final Tick
+document.getElementById('finalTickBtn').addEventListener('click',()=>{
+    document.getElementById('interactiveSection').style.display='none';
+    document.getElementById('poemSection').style.display='none';
+    document.getElementById('doneBtn').style.display='none';
+    document.getElementById('doneMessage').style.display='none';
+    const tick=document.getElementById('finalTickBtn'); tick.style.display='none';
+    const welcome=document.getElementById('welcomeSection'); typeWriterEffect(welcome,""+currentUser.finalMsg,50,()=>{ confettiEffect(currentUser.color,80); });
+});
+
+// Easter Egg
+const egg=document.getElementById('easterEgg'); const eggCard=document.getElementById('eggCard');
+egg.addEventListener('mouseover',()=>{egg.style.opacity=0.6; egg.style.transform="scale(1.2)";});
+egg.addEventListener('mouseout',()=>{egg.style.opacity=0.1; egg.style.transform="scale(1)";});
+egg.addEventListener('click',()=>{ eggCard.classList.toggle('show'); if(eggCard.classList.contains('show')){ for(let i=0;i<15;i++){ const emoji=document.createElement('div'); emoji.textContent=["✨","💖","🌈","😎","🎉","🌸"][Math.floor(Math.random()*6)]; emoji.classList.add('emojiFloat'); emoji.style.left=(Math.random()*eggCard.offsetWidth)+"px"; emoji.style.bottom="0px"; eggCard.appendChild(emoji); setTimeout(()=>emoji.remove(),2500); } }});
+document.getElementById('secretBtn').addEventListener('click',()=>{ document.getElementById('secretMsg').classList.toggle('hidden');});
+</script>
+</body>
+</html>
